@@ -1,98 +1,164 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
+import { useRouter } from 'expo-router';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const [currentLanguage, setCurrentLanguage] = useState(i18n.language);
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  const gameMode = [
+    { id: 'countUp', label: t('countUp'), route: '/count-up' },
+    { id: 'zeroOne', label: t('zeroOne'), route: '/zero-one' },
+    { id: 'cricket', label: t('cricket'), route: '/cricket' },
+  ];
+
+  const languages = [
+    { code: 'en', label: 'English' },
+    { code: 'ja', label: '日本語' },
+    { code: 'es', label: 'Español' },
+  ];
+
+  const handleGameModeSelect = (route: string) => {
+    router.push(route as any);
+  };
+
+  const handleLanguageChange = (languageCode: string) => {
+    i18n.changeLanguage(languageCode);
+    setCurrentLanguage(languageCode);
+  };
+
+  return (
+    <ThemedView style={styles.container}>
+      <ThemedText style={styles.emoji}>🎯</ThemedText>
+      <ThemedText type="title" style={styles.title}>
+        {t('appName')}
+      </ThemedText>
+      <ThemedText type="subtitle" style={styles.subtitle}>
+        {t('selectGameMode')}
+      </ThemedText>
+
+      <View style={styles.buttonContainer}>
+        {gameMode.map((mode) => (
+          <TouchableOpacity
+            key={mode.id}
+            style={styles.button}
+            onPress={() => handleGameModeSelect(mode.route)}
+            activeOpacity={0.7}
+          >
+            <ThemedText type="defaultSemiBold" style={styles.buttonText}>
+              {mode.label}
+            </ThemedText>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      <View style={styles.languageSelector}>
+        <ThemedText style={styles.languageLabel}>Language:</ThemedText>
+        <View style={styles.languageButtons}>
+          {languages.map((lang) => (
+            <TouchableOpacity
+              key={lang.code}
+              style={[
+                styles.languageButton,
+                currentLanguage === lang.code && styles.languageButtonActive,
+              ]}
+              onPress={() => handleLanguageChange(lang.code)}
+              activeOpacity={0.7}
+            >
+              <ThemedText
+                style={[
+                  styles.languageButtonText,
+                  currentLanguage === lang.code && styles.languageButtonTextActive,
+                ]}
+              >
+                {lang.label}
+              </ThemedText>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+    </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flex: 1,
+    padding: 20,
+    justifyContent: 'center',
     alignItems: 'center',
-    gap: 8,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  emoji: {
+    fontSize: 80,
+    lineHeight: 90,
+    marginBottom: 20,
+    textAlign: 'center',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  title: {
+    marginBottom: 20,
+    textAlign: 'center',
+  },
+  subtitle: {
+    marginBottom: 40,
+    textAlign: 'center',
+  },
+  buttonContainer: {
+    width: '100%',
+    maxWidth: 300,
+    gap: 16,
+  },
+  button: {
+    backgroundColor: '#007AFF',
+    paddingVertical: 16,
+    paddingHorizontal: 32,
+    borderRadius: 12,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+  },
+  buttonText: {
+    color: '#FFFFFF',
+    fontSize: 18,
+  },
+  languageSelector: {
+    marginTop: 40,
+    alignItems: 'center',
+  },
+  languageLabel: {
+    fontSize: 14,
+    marginBottom: 12,
+    opacity: 0.7,
+  },
+  languageButtons: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  languageButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#007AFF',
+    backgroundColor: 'transparent',
+  },
+  languageButtonActive: {
+    backgroundColor: '#007AFF',
+  },
+  languageButtonText: {
+    fontSize: 14,
+    color: '#007AFF',
+  },
+  languageButtonTextActive: {
+    color: '#FFFFFF',
   },
 });
