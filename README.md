@@ -1,6 +1,13 @@
-# Welcome to your Expo app 👋
+# Darts Practice App 🎯
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native darts practice application built with Expo for tracking your darts games.
+
+## Features
+
+- **Count Up**: 8-round game mode to maximize your score
+- **01 Game**: Classic 301, 501, and 701 games with bust detection
+- **Cricket**: Standard cricket game with hit tracking
+- Multi-language support (English, Japanese, Spanish)
 
 ## Get started
 
@@ -13,6 +20,12 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 2. Start the app
 
    ```bash
+   npm start
+   ```
+
+   Or use Expo CLI directly:
+
+   ```bash
    npx expo start
    ```
 
@@ -21,30 +34,22 @@ In the output, you'll find options to open the app in a
 - [development build](https://docs.expo.dev/develop/development-builds/introduction/)
 - [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
 - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- [Expo Go](https://expo.dev/go)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Project Structure
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- `app/` - Main application screens and navigation
+  - `(tabs)/` - Tab-based navigation screens
+  - `count-up.tsx` - Count Up game mode
+  - `zero-one.tsx` - 01 game modes (301/501/701)
+  - `cricket.tsx` - Cricket game mode
+- `components/` - Reusable UI components
+- `i18n/` - Internationalization files
+- `types/` - TypeScript type definitions
 
 ## Learn more
 
-To learn more about developing your project with Expo, look at the following resources:
+To learn more about developing with Expo, check out:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- [Expo documentation](https://docs.expo.dev/)
+- [React Native documentation](https://reactnative.dev/)
